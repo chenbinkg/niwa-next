@@ -1,0 +1,7 @@
+logs/*/logs/*
+
+# Large model files
+data/model/
+logs/*/checkpoints/
+*.ckpt
+*.pt
