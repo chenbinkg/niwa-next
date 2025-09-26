@@ -1,0 +1,2 @@
+root_path: /nesi/project/niwa03661/operational_nowcasting # root path for data, model and results
+result_folder: data/results/ # result folder

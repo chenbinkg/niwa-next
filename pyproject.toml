@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools_scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "next_research"
+description = "NIWA Next research"
+authors = [
+    { name = "Tristan MEYERS", email = "tristan.meyers@niwa.co.nz" }
+]
+# dependencies = []
+dynamic = ["version"]
+
+# [project.optional-dependencies]
+# dev = [
+#     "pip-tools",
+#     "ipykernel",
+#     "ruff",
+#     "pdbpp",
+#     "memray",
+#     "pyinstrument"
+# ]
+# notebooks = [
+#     "jupyter",
+#     "notebook"
+# ]
+
+# [tool.ruff]
+# lint.select = ["E", "F"]
+# lint.ignore = ["E203"]
+# extend-exclude = [".ipynb_checkpoints"]
+# extend-include = ["*.ipynb"]

@@ -1,0 +1,17 @@
+root_path: /nesi/project/niwa03661/operational_nowcasting # root path for data, model and results
+model_folder: data/model/mos/ # model folder
+imputed_obs_data_dir: data/observations/imputed/ 
+model_params : {
+  'input_chunk_length': 144,
+  'output_chunk_length': 72,
+  'shared_weights': False,
+  'batch_size': 500,
+  'kernel_size': 25,
+  'log_tensorboard' : True,
+  'force_reset': True,
+  'save_checkpoints': True,
+  'random_state': 1,
+  'n_epochs': 15,
+  'nr_epochs_val_period': 1,
+  'work_dir': 'logs/',
+}

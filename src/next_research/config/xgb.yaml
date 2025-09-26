@@ -1,0 +1,25 @@
+root_path: /nesi/project/niwa03661/operational_nowcasting # root path for data, model and results
+model_folder: data/model/nowcast/ # model folder
+imputed_obs_data_dir: data/observations/imputed/ 
+model_params: {
+  'lags': 144,
+  'lags_past_covariates': 144,
+  'lags_future_covariates': 72,
+  'output_chunk_length': 72,
+  'verbosity': 0,
+  'max_depth': 15, 
+  'learning_rates': .1,
+  'reg_lambda': 5, 
+  'reg_alpha': 20, 
+  'objective': 'reg:absoluteerror', 
+  'subsample': .9 ,
+  'colsample_bytree': 0.9, 
+  'min_child_weight': 7, 
+  'gamma': 0.1,
+  'tree_method': 'hist', 
+  'early_stopping_rounds' : 10,
+  'n_estimators': 100,
+  'random_state': 1,
+  'likelihood': 'quantile',
+  'booster' : 'gbtree'
+}

@@ -1,0 +1,5 @@
+root_path: /nesi/project/niwa03661/operational_nowcasting # root path for data, model and results
+model_folder: data/model/satellite/ # model folder
+bands: ["B03", "B09", "B13"] # B13, B09 
+dashboard_address: localhost:34563 # address for dask dashboard
+# look into Kan neural network

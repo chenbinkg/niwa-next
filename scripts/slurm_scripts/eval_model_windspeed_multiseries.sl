@@ -1,0 +1,49 @@
+#!/bin/bash -e
+#SBATCH --job-name=NowcastingWind
+#SBATCH --account=niwa03661
+#SBATCH --time=48:30:00         # Walltime (HH:MM:SS)  2hr
+#SBATCH --mem=64GB
+#SBATCH --cpus-per-task=1
+# #SBATCH --partition=gpu,hgx
+#SBATCH --array=1-1                     # Array jobs
+#SBATCH --gpus-per-node=A100:1
+#SBATCH --output=/nesi/nobackup/niwa03661/renewables/slurm_logs/%x_%j.out
+#SBATCH --error=/nesi/nobackup/niwa03661/renewables/slurm_logs/%x_%j.out
+
+module purge
+module load NeSI
+module load Miniconda3/22.11.1-1 
+module load cuDNN/8.8.0.121-CUDA-12.0.0 
+
+source $(conda info --base)/etc/profile.d/conda.sh 
+conda deactivate
+nvidia-smi
+
+conda activate /nesi/project/niwa03661/my_conda_env
+
+
+PROJ_FOLDER="/nesi/project/niwa03661/renewables/next/next_research/"
+VAR_NAME="sfc_windspeed"
+MODEL="tide" # dlinear, lstm, tft, tide
+# LOCS=('1905' '2006' '3925' '5535' '11234' '15752' '15876' '18125' '18183' '18437' '18464' '18593' '18594' '21938' '21963' '24926' '24945' '25119' '25643' '25726' '26117' '26163' '26381' '26607' '26958' '31620' '37852' '38057' '38224' '38619' '39564' '40980' '40981' '40983' '40984' '40985' '40986' '41077' '41282')
+LOCS=('18437,41330,26607') 
+# '18437' '41330' '26607'
+# 41330 with CirculationParamRHTemp
+
+# locations completed training: # 41330, 41351, 41382, 41389
+LOC_ID=${LOCS[$SLURM_ARRAY_TASK_ID - 1]}
+EXPERIMENT="CirculationParamAll" # NoCirculationParam, CirculationParamAll, CirculationParamAll_ExclSfcWindMos
+RETRAIN="True"
+CIRCULATION="True"
+# wind:
+# 1905,  2006,  3925,  5535, 11234, 15752, 15876, 18125, 18183, 18437, 18464, 18593, 18594, 21938, 21963, 24926, 24945, 25119, 25643, 25726, 
+# 26117, 26163, 26381, 26607, 26958, 31620, 37852, 38057, 38224, 38619, 39564, 40980, 40981, 40983, 40984, 40985, 40986, 41077, 41282,
+# 41330, 41351, 41382, 41389
+# ablation study: 18437, 41330, 26607
+# CirculationParamRH, CirculationParamRHTemp, CirculationParamTemp, CirculationParamWind, NoCirculationParam
+echo "Running job for string: $LOC_ID"
+echo "SLURM_ARRAY_TASK_ID $SLURM_ARRAY_TASK_ID of $SLURM_ARRAY_TASK_COUNT"
+echo "--station $LOC_ID"
+echo "-model $MODEL -locs $LOC_ID -varname $VAR_NAME -experiment $EXPERIMENT -retrain $RETRAIN -circulation $CIRCULATION"
+
+python ${PROJ_FOLDER}/train_windspeed_multiseries.py -model $MODEL -locs $LOC_ID -varname $VAR_NAME -experiment $EXPERIMENT -retrain $RETRAIN -circulation $CIRCULATION

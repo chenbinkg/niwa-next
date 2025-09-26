@@ -1,0 +1,54 @@
+ops_dir: /nesi/project/niwa03661/next/next_research # main directory for data and model
+extract_varname_mean_sfc_dw_sw_flux: "mean_sfc_dw_sw_flux"
+extract_varname_sfc_zonal_wind: "sfc_zonal_wind"
+extract_varname_sfc_merid_wind: "sfc_merid_wind"
+solar_sites: [1905,2006,3925,5535,11234,15752,15876,17067,17244,17603,17838,18125,18183,18437,18464,18593,18594,21938,21963,23872,23899,24120,24926,24945,25119,25643,26117,26163,26381,26607,26958,31620,37852,38057,38619,39564,40980,40981,40984,40985,40986,41077,41282,41330,41351,41382,41389,42975]
+wind_sites: [1905,2006,3925,5535,11234,15752,15876,18125,18183,18437,18464,18593,18594,21938,21963,24926,24945,25119,25643,26117,26163,26381,26607,26958,31620,37852,38057,38619,39564,40980,40981,40984,40985,40986,41077,41282,41330,41351,41382,41389]
+
+extracted_nzcsm_dir: /nesi/nobackup/niwa00004/meyerstj/data/next/netcdf/sites/
+# data/test/extracted_nzcsm # directory to store extracted nzcsm data, file name starts with agent_no
+# data/nzra/extracted/
+weather_stn_data_dir: /nesi/nobackup/niwa00004/meyerstj/data/next/csv/
+# data/test/raw # 10min data directory, file name starts with agent_no
+# data/observations/raw/
+imputed_obs_data_dir: data/test/imputed_20240727
+# data/test/imputed # imputed 10min data
+# data/observations/imputed/
+extracted_nzra_dir: data/nzra/extracted # directory to store extracted nzra data, file name starts with agent_no
+# data/model/climo
+climo_model_dir: data/model/climo # climo model data directory
+# data/model/mos
+mos_model_dir: data/model/mos # mos model directory
+# data/himawari/extracted
+extracted_himawari_dir: data/test/extracted_himawari # himawari data directory
+# logs
+nowcast_model_dir: logs # nowcast model directory for checkpoints
+# data/model/nowcast/multiseries
+scaler_model_dir: data/model/nowcast/multiseries # scaler model directory
+# data/results
+output_dir: data/results/20240727
+# data/results # directory for storing prediction results
+# data/model/nowcast/multiseries
+model_json_path_solar: data/model/nowcast/multiseries/model_config_mean_sfc_dw_sw_flux_multiseries_tide_CirculationParamRHTemp.json # model config path solar
+model_json_path_wind: data/model/nowcast/multiseries/model_config_sfc_windspeed_multiseries_tide_CirculationParamAll.json # model config path wind
+# data/lookup/LAND_STATION_IND.csv
+ls_path: data/lookup/LAND_STATION_IND.csv # land station data for wind & solar
+
+extract_varname_mean_sfc_temp: "mean_sfc_temp"
+extract_varname_sum_rain_amount: "sum_rain_amount"
+extract_varname_std_lev_u_notB: "std_lev_u_notB"
+extract_varname_std_lev_v_notB: "std_lev_v_notB"
+extract_varname_std_lev_w: "std_lev_w"
+extract_varname_std_lev_temp: "std_lev_temp"
+extract_varname_std_lev_rh: "std_lev_rh"
+
+imputed_target: imputed_obs #imputed target name
+dashboard_address: localhost:34563 # address for dask dashboard
+obs_name_mean_sfc_dw_sw_flux: "rad_global10"
+obs_name_mean_sfc_temp: "mean_temp10"
+obs_name_sfc_rh: "mean_relhum10"
+obs_name_sum_rain_amount: "rainfall10"
+obs_name_sfc_zonal_wind: "mean_u10"
+obs_name_sfc_merid_wind: "mean_v10"
+
+himawari_bands: ["B03", "B09", "B13"]

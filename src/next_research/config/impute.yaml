@@ -1,0 +1,23 @@
+nearest_count: 5 # number of nearest stations to use
+obs_target_solar: RAD_GLOBAL10  # obs target name
+obs_target_wind: MEAN_SPD10  # obs target name
+lunar_day_flag: False # whether to use lunar day as convariate
+freq: 10min # H, 10min, 1min
+train_test_split_ratio: 0.7 # training test split ratio
+model_folder: /nesi/project/niwa03661/models # model folder
+result_folder: /nesi/project/niwa03661/results # result folder
+hostname: "192.168.94.13" # for w-clim01
+model_name: tft # supported models, nbeats, nhits, lr, lgb, dlinear, nlinear, tft
+future_covariates: ["", "_spatialstd", "_spatialmean", "_spatialmax"] # specify features for future covariates, used together with extract_varname
+forecast_horizon: 124 # in 10minutes units, 24hr*60/10 = 124 time steps
+forecast_stride: 36 # in 10minutes units, 6hr*60/10 = 36 time steps
+xgb_param: {
+  'max_depth': 15, 
+  'eta': .1,
+  'lambda': 5, 
+  'alpha': 20, 
+  'objective': 'reg:absoluteerror', 
+  'subsample': .9 ,
+  'colsample_bytree': 0.9, 
+  'min_child_weight': 7, 
+  'gamma': 0.1} #xgb param for missing data impute model

@@ -1,0 +1,36 @@
+root_path: /nesi/project/niwa03661/operational_nowcasting # root path for data, model and results
+ls_path: data/lookup/LAND_STATION_IND.csv # land station data for wind
+weather_stn_data_dir: data/observations/raw/ # 10min data directory, file name starts with agent_no
+imputed_obs_data_dir: data/observations/imputed/ # imputed 10min data
+extracted_data_dir: data/nzra/extracted/ # directory to store extracted nzra data, file name starts with agent_no
+extracted_himawari_dir: data/himawari/extracted/
+extract_varname_mean_sfc_dw_sw_flux: "mean_sfc_dw_sw_flux"
+extract_varname_sfc_zonal_wind: "sfc_zonal_wind"
+extract_varname_sfc_merid_wind: "sfc_merid_wind"
+extract_varname_mean_sfc_temp: "mean_sfc_temp"
+extract_varname_sum_rain_amount: "sum_rain_amount"
+extract_varname_std_lev_u_notB: "std_lev_u_notB"
+extract_varname_std_lev_v_notB: "std_lev_v_notB"
+extract_varname_std_lev_w: "std_lev_w"
+extract_varname_std_lev_temp: "std_lev_temp"
+extract_varname_std_lev_rh: "std_lev_rh"
+nzra_dir_mean_sfc_dw_sw_flux: /nesi/nobackup/niwa03156/NZRA_postproc/sfc_variables/post_processed/solar/total_DW_SW_mean
+nzra_dir_sfc_zonal_wind: /nesi/nobackup/niwa03156/NZRA_postproc/sfc_variables/post_processed/uwnd10m
+nzra_dir_sfc_merid_wind: /nesi/nobackup/niwa03156/NZRA_postproc/sfc_variables/post_processed/vwnd10m
+nzra_dir_mean_sfc_temp: /nesi/nobackup/niwa03156/NZRA_postproc/sfc_variables/post_processed/sfc_temp/mean
+nzra_dir_sum_rain_amount: /nesi/nobackup/niwa03156/NZRA_postproc/sfc_variables/post_processed/accum_prcp
+nzra_dir_std_lev_u_notB: /nesi/nobackup/niwa03156/NZRA_postproc/plev_variables/500and850/u
+nzra_dir_std_lev_v_notB: /nesi/nobackup/niwa03156/NZRA_postproc/plev_variables/500and850/v
+nzra_dir_std_lev_w: /nesi/nobackup/niwa03156/NZRA_postproc/plev_variables/500and850/w
+nzra_dir_std_lev_temp: /nesi/nobackup/niwa03156/NZRA_postproc/plev_variables/500and850/temp
+nzra_dir_std_lev_rh: /nesi/nobackup/niwa03156/NZRA_postproc/plev_variables/500and850/RH
+himawari_dir: /nesi/project/niwa00004/meyerstj/data/himawari/regridded
+himawari_bands: ["B03", "B09", "B13"]
+imputed_target: imputed_obs #imputed target name
+dashboard_address: localhost:34563 # address for dask dashboard
+obs_name_mean_sfc_dw_sw_flux: "rad_global10"
+obs_name_mean_sfc_temp: "mean_temp10"
+obs_name_sfc_rh: "mean_relhum10"
+obs_name_sum_rain_amount: "rainfall10"
+obs_name_sfc_zonal_wind: "mean_u10"
+obs_name_sfc_merid_wind: "mean_v10"

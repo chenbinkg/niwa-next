@@ -1,0 +1,19 @@
+root_path: /nesi/project/niwa03661/operational_nowcasting # root path for data, model and results
+model_folder: data/model/mos/ # model folder
+imputed_obs_data_dir: data/observations/imputed/ 
+model_params: {
+  'verbosity': 0,
+  'max_depth': 15, 
+  'eta': .1,
+  'lambda': 5, 
+  'alpha': 20, 
+  'objective': 'reg:absoluteerror', 
+  'subsample': .9 ,
+  'colsample_bytree': 0.9, 
+  'min_child_weight': 7, 
+  'gamma': 0.1,
+  'tree_method': 'hist', 
+  'early_stopping_rounds' : 10,
+  'n_estimators': 3000,
+  'booster' : 'gbtree'
+}
