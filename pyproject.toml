@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "next_research"
 description = "NIWA Next research"
 authors = [
-    { name = "Tristan MEYERS", email = "tristan.meyers@niwa.co.nz" }
+    { name = "Bryce Chen", email = "chenbinkg@hotmail.com" }
 ]
 # dependencies = []
 dynamic = ["version"]
